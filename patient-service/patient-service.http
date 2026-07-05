@@ -1,0 +1,74 @@
+### Create a new patient
+POST http://localhost:4000/patients
+Content-Type: application/json
+
+{
+  "name": "Enes Incekara",
+  "email": "enes@example.com",
+  "address": "Istanbul, Turkey",
+  "dateOfBirth": "1998-05-10"
+}
+###
+### Create a new patient (Kafka event testi)
+POST http://localhost:4000/patients
+Content-Type: application/json
+
+{
+  "name": "Kafka Event Test Yeni",
+  "email": "kafkatestnew@example.com",
+  "address": "Izmir, Turkey",
+  "dateOfBirth": "1995-03-20"
+}
+
+###
+### Full pipeline test: patient-service -> billing-service (gRPC) + Kafka -> analytics-service
+POST http://localhost:4000/patients
+Content-Type: application/json
+
+{
+  "name": "Pipeline Test ",
+  "email": "pipelinetest@example.com",
+  "address": "Ankara, Turkey",
+  "dateOfBirth": "1990-06-15"
+}
+
+
+
+### Get all patients
+GET http://localhost:4000/patients
+
+### Update a patient (id'yi ilk request'in response'undan kopyalayacaksın)
+PUT http://localhost:4000/patients/0QW98BHB79DFF
+Content-Type: application/json
+
+{
+  "name": "Enes Incekara Updated",
+  "email": "enes@example.com",
+  "address": "Ankara, Turkey",
+  "dateOfBirth": "1998-05-10"
+}
+
+### Create with invalid email (validation testi)
+POST http://localhost:4000/patients
+Content-Type: application/json
+
+{
+  "name": "Test User",
+  "email": "not-an-email",
+  "address": "Test Address",
+  "dateOfBirth": "1998-05-10"
+}
+
+### Create with duplicate email (409 Conflict testi)
+POST http://localhost:4000/patients
+Content-Type: application/json
+
+{
+  "name": "Duplicate Enes",
+  "email": "enes@example.com",
+  "address": "Izmir, Turkey",
+  "dateOfBirth": "1998-05-10"
+}
+
+### Delete a patient
+DELETE http://localhost:4000/patients/0QW9AT7XAGPJG

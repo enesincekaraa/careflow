@@ -1,0 +1,13 @@
+### Create a new patient (bu otomatik olarak billing-service'i tetikleyecek)
+POST http://localhost:4000/patients
+Content-Type: application/json
+
+{
+  "name": "Fixed Test",
+  "email": "fixedtest@example.com",
+  "address": "Istanbul, Turkey",
+  "dateOfBirth": "1998-05-10"
+}
+
+### Get all patients (hastanın kaydedildiğini doğrula)
+GET http://localhost:4000/patients
